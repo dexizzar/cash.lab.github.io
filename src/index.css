@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --color-dark-900: #0a0a0f;
+  --color-dark-800: #12121a;
+  --color-dark-700: #1a1a27;
+  --color-dark-600: #242436;
+  --color-dark-500: #2e2e44;
+  --color-dark-400: #3a3a52;
+  --color-accent: #6c5ce7;
+  --color-accent-light: #a29bfe;
+  --color-accent-dark: #5a4bd1;
+  --color-green: #00e676;
+  --color-red: #ff5252;
+  --color-orange: #ffab40;
+  --color-cyan: #00e5ff;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2e2e44 transparent;
+}
+
+body {
+  background-color: #0a0a0f;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+@keyframes slide-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ticker-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-slide-in {
+  animation: slide-in 0.6s ease-out both;
+  opacity: 1; /* fallback for Safari */
+  -webkit-animation: slide-in 0.6s ease-out both;
+}
+
+/* Mobile fixes */
+@supports (-webkit-touch-callout: none) {
+  /* iOS Safari fixes */
+  .backdrop-blur-sm,
+  .backdrop-blur-xl {
+    -webkit-backdrop-filter: blur(12px);
+  }
+}
+
+/* Prevent content overflow on small screens */
+@media (max-width: 640px) {
+  .max-w-sm {
+    max-width: calc(100vw - 2rem);
+  }
+  .max-w-lg {
+    max-width: calc(100vw - 2rem);
+  }
+}
+
+.animate-ticker {
+  animation: ticker-scroll 30s linear infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
